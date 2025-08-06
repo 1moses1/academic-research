@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Report: AI-Augmented Compliance Auditor for Africa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with Teal and Amber Accents -->
+    <!-- Application Structure Plan: A narrative, single-page application guiding the user from the core problem (high costs of manual compliance) to the proposed AI solution, its technical architecture, its projected impact, and its strategic significance for Africa. The structure uses thematic sections with clear headings and a sticky navigation bar for easy exploration. This user-flow was chosen to build a compelling story, making complex information digestible by first establishing the "why" (the problem), then the "how" (the solution), and finally the "so what" (the impact), which is more intuitive for understanding a research proposal than a rigid report structure. -->
+    <!-- Visualization & Content Choices: 
+        - Problem Section: Goal: Inform/Compare. Method: Large stat cards (HTML/CSS) and a Chart.js Bar Chart to quantify and compare manual compliance costs vs. breach costs. Justification: Immediately grabs user attention with impactful numbers.
+        - Architecture Section: Goal: Organize. Method: A process flow diagram built with structured HTML/CSS (Flexbox, borders) and Unicode arrows. Justification: Clearly visualizes the system's components and data flow without using prohibited SVG/Mermaid.
+        - AI Models Section: Goal: Compare. Method: A Chart.js Radar Chart to compare the accuracy benchmarks of different AI models. Justification: A radar chart is effective for comparing multiple entities across a single performance metric (accuracy).
+        - Impact Section: Goal: Inform. Method: A Chart.js Doughnut Chart to show auto-remediation coverage and a Bar Chart for time savings. Justification: These charts provide a clear, quantitative look at the solution's benefits.
+        - All text is synthesized from the report to provide context for each visualization. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4; /* Warm neutral background */
+            color: #403d39; /* Dark text for contrast */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link.active {
+            color: #008080; /* Teal accent */
+            font-weight: 600;
+        }
+        .flow-arrow::after {
+            content: '→';
+            font-size: 2rem;
+            color: #008080; /* Teal accent */
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-[#252422]">AI Compliance Auditor</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#problem" class="nav-link text-gray-600 hover:text-[#008080]">The Problem</a>
+                <a href="#solution" class="nav-link text-gray-600 hover:text-[#008080]">The Solution</a>
+                <a href="#impact" class="nav-link text-gray-600 hover:text-[#008080]">The Impact</a>
+                <a href="#significance" class="nav-link text-gray-600 hover:text-[#008080]">Significance</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Hero Section -->
+        <section class="text-center mb-20">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-[#252422] mb-4">Transforming Compliance in Africa</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">An interactive analysis of a proposal for an AI-Augmented Unified Compliance Auditor, designed to address the unique challenges of Africa's hybrid cloud environments.</p>
+        </section>
+
+        <!-- The Problem Section -->
+        <section id="problem" class="mb-20">
+            <h2 class="text-3xl font-bold text-center text-[#252422] mb-4">The High Cost of the Status Quo</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">Manual compliance is a significant drain on resources and leaves organizations vulnerable. The data reveals a cycle of high operational costs and even higher breach costs, creating a compelling case for automation.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center border-l-4 border-[#ffb703]">
+                    <p class="text-5xl font-bold text-[#252422]">$4.45M</p>
+                    <p class="mt-2 text-gray-600 font-semibold">Average Global Data Breach Cost (2023)</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center border-l-4 border-[#ffb703]">
+                    <p class="text-5xl font-bold text-[#252422]">277</p>
+                    <p class="mt-2 text-gray-600 font-semibold">Average Days to Detect & Contain a Breach</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center border-l-4 border-[#ffb703]">
+                    <p class="text-5xl font-bold text-[#252422]">>1,000</p>
+                    <p class="mt-2 text-gray-600 font-semibold">Hours Per Year on Manual Compliance</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold text-center text-[#252422] mb-2">The Vicious Cycle: Compliance vs. Breach Costs</h3>
+                <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">The cost of non-compliance far outweighs the investment in compliance. This chart compares the average cost of a data breach in South Africa against the potential savings realized by organizations that deploy AI and automation.</p>
+                <div class="chart-container">
+                    <canvas id="costComparisonChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Solution Section -->
+        <section id="solution" class="mb-20">
+            <h2 class="text-3xl font-bold text-center text-[#252422] mb-4">A Unified, AI-Powered Architecture</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">The proposed system acts as a central intelligence hub, ingesting data from fragmented sources and using a multi-model AI core to deliver unified, actionable compliance insights.</p>
+
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-8 text-center">
+                    <!-- Data Ingestion -->
+                    <div class="flex-1">
+                        <div class="p-4 bg-[#f8f7f4] rounded-lg">
+                            <h4 class="font-bold text-lg">1. Data Ingestion</h4>
+                            <p class="text-sm text-gray-600">AWS Config, Azure Policy, SIEMs, OpenSCAP</p>
+                        </div>
+                    </div>
+                    <div class="flow-arrow hidden md:block"></div>
+                    <!-- AI Core -->
+                    <div class="flex-1">
+                        <div class="p-4 bg-[#f8f7f4] rounded-lg">
+                            <h4 class="font-bold text-lg">2. AI Analysis Core</h4>
+                            <p class="text-sm text-gray-600">NLP Classifier, Anomaly Detector, Risk Scorer</p>
+                        </div>
+                    </div>
+                     <div class="flow-arrow hidden md:block"></div>
+                    <!-- Actionable Output -->
+                    <div class="flex-1">
+                        <div class="p-4 bg-[#f8f7f4] rounded-lg">
+                            <h4 class="font-bold text-lg">3. Actionable Output</h4>
+                            <p class="text-sm text-gray-600">Unified Dashboard, Prioritized Alerts, Remediation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12">
+                    <h3 class="text-2xl font-bold text-center text-[#252422] mb-2">The AI Models Behind the Engine</h3>
+                    <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">The system's effectiveness relies on a combination of specialized AI models. This chart shows the high accuracy benchmarks from prior studies that this research aims to meet or exceed.</p>
+                    <div class="chart-container">
+                        <canvas id="modelAccuracyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Impact Section -->
+        <section id="impact" class="mb-20">
+            <h2 class="text-3xl font-bold text-center text-[#252422] mb-4">Projected Impact & Performance</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">The proposal sets ambitious but achievable targets for improving efficiency, accuracy, and security posture. These metrics demonstrate a clear return on investment by transforming compliance from a cost center to a strategic advantage.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-center text-[#252422] mb-2">Automated Remediation Coverage</h3>
+                    <p class="text-center text-gray-600 mb-8">The goal is not 100% automation, but intelligent automation of the 30-40% of common, high-frequency violations, freeing up human experts for complex issues.</p>
+                    <div class="chart-container h-80">
+                        <canvas id="remediationChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-center text-[#252422] mb-2">Drastic Reduction in Audit Time</h3>
+                    <p class="text-center text-gray-600 mb-8">By shifting from periodic manual audits to continuous automated monitoring, the system aims to cut audit cycle times by more than half, compressing months of work into weeks.</p>
+                    <div class="chart-container h-80">
+                        <canvas id="timeReductionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Significance Section -->
+        <section id="significance" class="mb-20 bg-white p-8 rounded-lg shadow-lg">
+             <h2 class="text-3xl font-bold text-center text-[#252422] mb-4">Why This Matters for Africa</h2>
+             <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">This research is more than a technical exercise; it's a strategic initiative to build digital resilience, foster economic growth, and empower businesses of all sizes across the continent.</p>
+             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <div class="text-4xl text-[#008080] mb-3">🌍</div>
+                    <h4 class="text-xl font-bold mb-2">Localized Solution</h4>
+                    <p class="text-gray-600">Addresses regulatory, infrastructure, and operational gaps unique to African contexts, where generic global tools often fail.</p>
+                </div>
+                 <div>
+                    <div class="text-4xl text-[#008080] mb-3">📈</div>
+                    <h4 class="text-xl font-bold mb-2">Economic Resilience</h4>
+                    <p class="text-gray-600">Builds trust in digital services, enabling broader economic stability and supporting the continent's digital transformation.</p>
+                </div>
+                 <div>
+                    <div class="text-4xl text-[#008080] mb-3">🏢</div>
+                    <h4 class="text-xl font-bold mb-2">Empowers SMEs</h4>
+                    <p class="text-gray-600">Lowers the high cost and complexity of compliance, enabling Small and Medium-sized Enterprises to securely join the digital economy.</p>
+                </div>
+             </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <p>This interactive application is an analysis of the research proposal "AI-Augmented Unified Compliance Auditor for Hybrid Cloud Environments" by Moise Iradukunda Ingabire.</p>
+            <p class="text-sm mt-2">All data and concepts are derived from the source report.</p>
+        </div>
+    </footer>
+
+    <script>
+        const palette = {
+            background: '#f8f7f4',
+            textDark: '#252422',
+            textLight: '#403d39',
+            accentTeal: '#008080',
+            accentAmber: '#ffb703',
+            accentRed: '#d90429'
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const commonChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                    titleFont: { size: 14, weight: 'bold' },
+                    bodyFont: { size: 12 },
+                    padding: 10,
+                    cornerRadius: 4
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { color: palette.textLight },
+                    grid: { color: 'rgba(0,0,0,0.05)' }
+                },
+                x: {
+                    ticks: { color: palette.textLight },
+                    grid: { display: false }
+                }
+            }
+        };
+
+        // Cost Comparison Chart
+        new Chart(document.getElementById('costComparisonChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Breach Cost (No AI)', 'Breach Cost (With AI)'],
+                datasets: [{
+                    label: 'Cost in ZAR (Millions)',
+                    data: [49.45, 38.96], // 49.45 - 10.49
+                    backgroundColor: [palette.accentRed, palette.accentTeal],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                scales: {
+                    ...commonChartOptions.scales,
+                    y: {
+                        ...commonChartOptions.scales.y,
+                        title: {
+                            display: true,
+                            text: 'Cost in ZAR (Millions)',
+                            color: palette.textDark,
+                            font: { size: 14 }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Model Accuracy Chart
+        new Chart(document.getElementById('modelAccuracyChart'), {
+            type: 'radar',
+            data: {
+                labels: ['NLP Classifier (BERT)', 'Anomaly Detector (SVM)', 'Sequential Analysis (CNN-LSTM)'],
+                datasets: [{
+                    label: 'Benchmark Accuracy',
+                    data: [94.5, 88.7, 94.2],
+                    backgroundColor: 'rgba(0, 128, 128, 0.2)',
+                    borderColor: palette.accentTeal,
+                    pointBackgroundColor: palette.accentTeal,
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: palette.accentTeal
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                 plugins: {
+                    legend: {
+                       display: true,
+                       position: 'bottom',
+                       labels: { color: palette.textDark }
+                    },
+                    tooltip: { ...commonChartOptions.plugins.tooltip }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0,0,0,0.1)' },
+                        grid: { color: 'rgba(0,0,0,0.1)' },
+                        pointLabels: { font: { size: 12 }, color: palette.textDark },
+                        suggestedMin: 80,
+                        suggestedMax: 100,
+                        ticks: {
+                            backdropColor: 'transparent',
+                            color: palette.textLight
+                        }
+                    }
+                }
+            }
+        });
+
+        // Remediation Chart
+        new Chart(document.getElementById('remediationChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Automated Remediation', 'Requires Human Expertise'],
+                datasets: [{
+                    data: [35, 65], // Midpoint of 30-40%
+                    backgroundColor: [palette.accentTeal, 'rgba(0,0,0,0.1)'],
+                    borderColor: palette.background,
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                       display: true,
+                       position: 'bottom',
+                       labels: { color: palette.textDark, padding: 20 }
+                    },
+                    tooltip: { ...commonChartOptions.plugins.tooltip }
+                }
+            }
+        });
+
+        // Time Reduction Chart
+        new Chart(document.getElementById('timeReductionChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Manual Audit', 'Automated Audit'],
+                datasets: [{
+                    label: 'Audit Cycle Time (Months)',
+                    data: [4, 2], // Represents a >50% reduction
+                    backgroundColor: [palette.accentAmber, palette.accentTeal],
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.7,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                scales: {
+                    ...commonChartOptions.scales,
+                    y: {
+                        ...commonChartOptions.scales.y,
+                        title: {
+                            display: true,
+                            text: 'Time in Months (Illustrative)',
+                            color: palette.textDark,
+                            font: { size: 14 }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Navigation scroll highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 60) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
